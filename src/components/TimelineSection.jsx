@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Award, CheckCircle2 } from 'lucide-react';
 import { PROFILE, TIMELINE } from '../data/portfolioData';
 
 export default function TimelineSection() {
@@ -93,13 +94,52 @@ export default function TimelineSection() {
           </div>
         </div>
 
+        {/* Certificats MathWorks (Onramps 100%) */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="mt-20 rounded-3xl bg-[#181B22] border border-[#2A2E39] p-6 sm:p-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#EAB308]">
+              <Award size={15} />
+              Certificats MathWorks
+            </span>
+            <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+              5 / 5 complétés à 100 %
+            </span>
+          </div>
+          <h3 className="text-lg sm:text-xl font-extrabold text-white mb-5">
+            {PROFILE.certificatesTitle}
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {PROFILE.certificates.map((cert) => (
+              <div
+                key={cert.name}
+                className="rounded-2xl bg-[#0E1015] border border-[#2A2E39] p-4 flex flex-col justify-between gap-2"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-sm font-extrabold text-white">{cert.name}</span>
+                  <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
+                </div>
+                <p className="text-xs text-[#9CA3AF] leading-relaxed">{cert.detail}</p>
+                <span className="inline-block w-fit text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#181B22] text-[#D1D5DB] border border-[#2A2E39]">
+                  {cert.level}
+                </span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
         {/* Compétences, Langues & Centres d'intérêt */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6"
+          className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6"
         >
           {/* Compétences */}
           <div className="md:col-span-2 rounded-3xl bg-[#181B22] border border-[#2A2E39] p-6 sm:p-8">

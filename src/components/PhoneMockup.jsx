@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Activity, Cpu, Sun, Wifi, CheckCircle2, Layers, Bot } from 'lucide-react';
+import { Activity, Cpu, Sun, Wifi, CheckCircle2, Layers, Bot, Award, Smartphone, Gauge } from 'lucide-react';
 
 export default function PhoneMockup({ project, accentColor, doorColor }) {
   const { mockupData, mockupType } = project;
@@ -13,6 +13,12 @@ export default function PhoneMockup({ project, accentColor, doorColor }) {
         return <Sun size={14} style={{ color: accentColor }} />;
       case 'ros2-nav':
         return <Bot size={14} style={{ color: accentColor }} />;
+      case 'mathworks':
+        return <Award size={14} style={{ color: accentColor }} />;
+      case 'mobile-app':
+        return <Smartphone size={14} style={{ color: accentColor }} />;
+      case 'vfd-drive':
+        return <Gauge size={14} style={{ color: accentColor }} />;
       case 'esp32-telemetry':
       case 'data-logger':
         return <Wifi size={14} style={{ color: accentColor }} />;
