@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import DoorsSection from './components/DoorsSection';
@@ -15,9 +14,10 @@ export default function App() {
   const [returningDoorId, setReturningDoorId] = useState(null);
   const [externalTriggerDoorId, setExternalTriggerDoorId] = useState(null);
   const [isDarkZone, setIsDarkZone] = useState(false);
+  const [heroIsDark, setHeroIsDark] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
-  // Detect whether viewport is over Hero (light) or Dark sections
+  // Detect whether viewport is over Hero (light unless toggled) or Dark sections
   useEffect(() => {
     if (activeDoor) {
       setIsDarkZone(true);
@@ -28,13 +28,13 @@ export default function App() {
       const heroEl = document.getElementById('hero');
       if (!heroEl) return;
       const rect = heroEl.getBoundingClientRect();
-      setIsDarkZone(rect.bottom <= 90);
+      setIsDarkZone(heroIsDark || rect.bottom <= 90);
     };
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [activeDoor]);
+  }, [activeDoor, heroIsDark]);
 
   const scrollToSection = useCallback((sectionId) => {
     const el = document.getElementById(sectionId);
@@ -58,15 +58,18 @@ export default function App() {
       setActiveDoor(null);
       setIsExitingDoor(false);
       setReturningDoorId(lastDoorId);
-
-      requestAnimationFrame(() => {
-        const doorsEl = document.getElementById('doors');
-        if (doorsEl) {
-          doorsEl.scrollIntoView({ behavior: 'instant', block: 'start' });
-        }
-      });
-    }, 340);
+    }, 280);
   }, [activeDoor, isExitingDoor]);
+
+  // Scroll immediately to the 4 doors section once main landing re-mounts on return
+  useLayoutEffect(() => {
+    if (!activeDoor && returningDoorId) {
+      const doorsEl = document.getElementById('doors');
+      if (doorsEl) {
+        doorsEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+    }
+  }, [activeDoor, returningDoorId]);
 
   const handleNavSelect = useCallback(
     (item) => {
@@ -106,32 +109,32 @@ export default function App() {
         onNavSelect={handleNavSelect}
       />
 
-      <AnimatePresence mode="wait">
-        {activeDoor ? (
-          <ProjectsDoorView
-            key={`projects-${activeDoor.id}`}
-            door={activeDoor}
-            onBack={handleBackToDoors}
-            isExiting={isExitingDoor}
+      {activeDoor ? (
+        <ProjectsDoorView
+          key={`projects-${activeDoor.id}`}
+          door={activeDoor}
+          onBack={handleBackToDoors}
+          isExiting={isExitingDoor}
+        />
+      ) : (
+        <main key="main-landing">
+          <HeroSection
+            isDark={heroIsDark}
+            onToggleTheme={() => setHeroIsDark((prev) => !prev)}
+            onStartProject={() => setIsContactModalOpen(true)}
+            onSeeWork={() => scrollToSection('doors')}
           />
-        ) : (
-          <main key="main-landing">
-            <HeroSection
-              onStartProject={() => setIsContactModalOpen(true)}
-              onSeeWork={() => scrollToSection('doors')}
-            />
-            <DoorsSection
-              onEnterDoor={handleEnterDoor}
-              returningDoorId={returningDoorId}
-              onReturnComplete={() => setReturningDoorId(null)}
-              externalTriggerDoorId={externalTriggerDoorId}
-              onExternalTriggerHandled={() => setExternalTriggerDoorId(null)}
-            />
-            <TimelineSection />
-            <ContactSection onOpenModal={() => setIsContactModalOpen(true)} />
-          </main>
-        )}
-      </AnimatePresence>
+          <DoorsSection
+            onEnterDoor={handleEnterDoor}
+            returningDoorId={returningDoorId}
+            onReturnComplete={() => setReturningDoorId(null)}
+            externalTriggerDoorId={externalTriggerDoorId}
+            onExternalTriggerHandled={() => setExternalTriggerDoorId(null)}
+          />
+          <TimelineSection />
+          <ContactSection onOpenModal={() => setIsContactModalOpen(true)} />
+        </main>
+      )}
 
       <ContactModal
         isOpen={isContactModalOpen}

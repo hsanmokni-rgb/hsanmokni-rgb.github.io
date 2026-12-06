@@ -78,11 +78,11 @@ export const DOORS = [
     plaqueTitle: 'Automatisme & PLC',
     subtitle:
       'TIA Portal, communication PLC–Serveur Web, Factory I/O, variateurs VFD & Maintenance 4.0',
-    color: '#2563EB',
-    colorDark: '#1D4ED8',
-    colorDeep: '#1E3A8A',
-    glowColor: 'rgba(37, 99, 235, 0.55)',
-    accentHex: '#60A5FA',
+    color: '#1D5FD6',
+    colorDark: '#164BB0',
+    colorDeep: '#0F357E',
+    glowColor: 'rgba(255, 226, 138, 0.7)',
+    accentHex: '#FFE28A',
     projects: [
       {
         id: 'plc-webserver-iot',
@@ -168,11 +168,11 @@ export const DOORS = [
     plaqueTitle: 'Énergie Solaire',
     subtitle:
       'Smart Energy (ESP32, Firebase, MySQL), systèmes photovoltaïques & autonomie DC',
-    color: '#141414',
-    colorDark: '#0D0D0F',
-    colorDeep: '#050506',
-    glowColor: 'rgba(234, 179, 8, 0.45)',
-    accentHex: '#FACC15',
+    color: '#1F2229',
+    colorDark: '#17191F',
+    colorDeep: '#0E1014',
+    glowColor: 'rgba(255, 226, 138, 0.7)',
+    accentHex: '#FFE28A',
     projects: [
       {
         id: 'smart-energy-dc',
@@ -258,11 +258,11 @@ export const DOORS = [
     plaqueTitle: 'IoT & Robotique',
     subtitle:
       'Robotique mobile ROS 2, bus CAN automobile/aérospatial, ESP32 & application mobile Android',
-    color: '#D99B26',
-    colorDark: '#B47D18',
-    colorDeep: '#78500B',
-    glowColor: 'rgba(217, 155, 38, 0.55)',
-    accentHex: '#FCD34D',
+    color: '#76C8A0',
+    colorDark: '#5CAE86',
+    colorDeep: '#3E8261',
+    glowColor: 'rgba(255, 226, 138, 0.7)',
+    accentHex: '#FFE28A',
     projects: [
       {
         id: 'ros2-turtlebot3',
@@ -348,11 +348,11 @@ export const DOORS = [
     plaqueTitle: 'Conception & CAO',
     subtitle:
       'Formations MathWorks (MATLAB/Simulink), CNC/CAM aéronautique, PCB Altium, EPLAN & LabVIEW',
-    color: '#4B5563',
-    colorDark: '#374151',
-    colorDeep: '#1F2937',
-    glowColor: 'rgba(156, 163, 175, 0.45)',
-    accentHex: '#D1D5DB',
+    color: '#E67E22',
+    colorDark: '#C46818',
+    colorDeep: '#8E480C',
+    glowColor: 'rgba(255, 226, 138, 0.7)',
+    accentHex: '#FFE28A',
     projects: [
       {
         id: 'mathworks-certifications',

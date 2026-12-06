@@ -18,7 +18,7 @@ export default function Header({ isDarkZone, activeDoorId, onNavSelect }) {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`pointer-events-auto hidden lg:flex items-center gap-1 px-2.5 py-2 rounded-full border backdrop-blur-xl transition-all duration-300 ${
+        className={`pointer-events-auto hidden lg:flex items-center gap-1 px-2.5 py-2 rounded-full border backdrop-blur-xl transition-colors duration-[140ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
           isDarkZone
             ? 'bg-[#181B22]/85 border-[#2A2E39] text-white shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
             : 'bg-white/85 border-black/10 text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,0.08)]'
